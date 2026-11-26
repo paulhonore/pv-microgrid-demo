@@ -1,4 +1,4 @@
-# PV-battery microgrid: interactive demo
+# PV-battery microgrid connected to the grid: interactive demo
 
 Live demo: https://paulhonore.github.io/pv-microgrid-demo/
 
