@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PV-battery microgrid control</title>
+<meta name="description" content="When should a household battery charge or discharge? Interactive results for all four seasons.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paulhonore.github.io/pv-microgrid-demo/">
+<meta property="og:title" content="Optimal control of a PV-battery microgrid: live demo">
+<meta property="og:description" content="When should a household battery charge or discharge? Interactive results for all four seasons.">
+<meta property="og:image" content="https://paulhonore.github.io/pv-microgrid-demo/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <script>/**
 * plotly.js v2.16.1
 * Copyright 2012-2022, Plotly, Inc.
@@ -81,12 +90,29 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
   #value { flex: 1.4 1 480px; height: 620px; min-width: 0; }
   #rule { flex: 1 1 340px; height: 620px; min-width: 0; }
   #week { height: 560px; }
+  details { margin: 0 0 12px; color: #333; }
+  summary { cursor: pointer; font-weight: 600; }
+  li { margin: 4px 0; }
+  @media (max-width: 700px) {
+    #value, #rule { flex-basis: 100%; height: 400px; }
+    .controls { gap: 10px; }
+    .controls input[type=range] { width: 200px; }
+  }
 </style>
 </head>
 <body>
 <h1>Optimal control of a PV-battery microgrid</h1>
 <p>Dynamic programming with optimal quantization (N<sub>q</sub> = 200). Grid: 50 points per state variable.
 Positive battery power means discharge, positive grid exchange means import.</p>
+<details open>
+<summary>How to read this demo</summary>
+<ul>
+<li><b>Value function</b>: the expected electricity cost from the selected time to the end of the week. It depends on the battery level and the current demand.</li>
+<li><b>Optimal battery power</b>: what the battery should do in that situation. Positive values discharge it, negative values charge it.</li>
+<li><b>One simulated week</b>: solar production, demand, battery power, grid exchange and state of charge when this rule is applied.</li>
+<li>Choose a season, move the time slider or press Play.</li>
+</ul>
+</details>
 <div class="controls">
   <label>Season <select id="season"></select></label>
   <label>Time <input id="time" type="range" min="0" step="1"> <output id="timeOut"></output></label>
@@ -104,22 +130,26 @@ names.forEach(n => $("season").add(new Option(n, n)));
 $("season").value = "summer";
 DATA[names[0]].paths.forEach((_, i) => $("scenario").add(new Option("week " + (i + 1), i)));
 const hours = [...Array(168).keys()];
+const phone = window.matchMedia("(max-width: 700px)").matches;
 const config = { responsive: true, displaylogo: false };
+if (phone) config.displayModeBar = false;
 let timer = null;
 
 function drawMaps() {
   const s = DATA[$("season").value], k = +$("time").value, m = s.maps[k], n = s.times[k];
-  const zoom = Math.max(1, 1.18 * $("value").offsetHeight / $("value").offsetWidth);
+  const zoom = phone ? 1.75 : Math.max(1, 1.18 * $("value").offsetHeight / $("value").offsetWidth);
   $("timeOut").textContent = "day " + (Math.floor(n / 24) + 1) + ", " + String(n % 24).padStart(2, "0") + ":00";
-  Plotly.react("value", [{ type: "surface", x: s.b, y: m.demand, z: m.V, colorscale: "Jet", colorbar: { thickness: 14, len: 0.7, x: 0.98 } }], {
-    title: "Value function V [EUR]", uirevision: "keep", margin: { l: 28, r: 0, t: 40, b: 0 },
+  Plotly.react("value", [{ type: "surface", x: s.b, y: m.demand, z: m.V, colorscale: "Jet", colorbar: { thickness: phone ? 10 : 14, len: 0.7, x: 0.98 } }], {
+    title: "Value function V [EUR]", uirevision: "keep", margin: { l: phone ? 8 : 28, r: phone ? 24 : 0, t: 40, b: 0 },
     scene: { xaxis: { title: "battery SoC b" }, yaxis: { title: "demand [kW]" }, zaxis: { title: "V" },
              aspectmode: "manual", aspectratio: { x: 1.2, y: 1.2, z: 0.85 },
              camera: { eye: { x: 1.07 * zoom, y: -1.9 * zoom, z: 0.74 * zoom }, center: { x: 0, y: 0, z: -0.1 } } } }, config);
   Plotly.newPlot("rule", [{ type: "contour", x: s.b, y: m.demand, z: m.A, colorscale: "Jet",
-    ncontours: 20, contours: { coloring: "fill" }, line: { width: 0 }, colorbar: { title: "kW" } }], {
+    ncontours: 20, contours: { coloring: "fill" }, line: { width: 0 },
+    colorbar: { title: "kW", thickness: phone ? 12 : 30 } }], {
     title: "Optimal battery power [kW]", margin: { l: 60, r: 20, t: 40, b: 50 },
-    xaxis: { title: "battery SoC b" }, yaxis: { title: "demand [kW]" } }, config);
+    xaxis: { title: "battery SoC b", fixedrange: phone },
+    yaxis: { title: "demand [kW]", fixedrange: phone } }, config);
   if ($("week").layout) Plotly.relayout("week", { "shapes[0].x0": n, "shapes[0].x1": n });
 }
 
@@ -133,10 +163,13 @@ function drawWeek() {
     line(p.grid, "grid exchange", "y2", { line: { shape: "hv" } }),
     line(p.soc, "state of charge", "y3")
   ], {
-    title: "One simulated week", margin: { l: 60, r: 20, t: 40, b: 40 }, hovermode: "x unified",
-    xaxis: { title: "time [h]", dtick: 24, anchor: "y3" },
-    yaxis: { title: "kW", domain: [0.70, 1] }, yaxis2: { title: "kW", domain: [0.35, 0.65] },
-    yaxis3: { title: "SoC", domain: [0, 0.30], range: [0, 1] },
+    title: "One simulated week", margin: { l: phone ? 45 : 60, r: phone ? 10 : 20, t: 40, b: 40 },
+    hovermode: "x unified", showlegend: true,
+    legend: phone ? { orientation: "h", y: -0.12 } : {},
+    xaxis: { title: "time [h]", dtick: phone ? 48 : 24, anchor: "y3", fixedrange: phone },
+    yaxis: { title: "kW", domain: [0.70, 1], fixedrange: phone },
+    yaxis2: { title: "kW", domain: [0.35, 0.65], fixedrange: phone },
+    yaxis3: { title: "SoC", domain: [0, 0.30], range: [0, 1], fixedrange: phone },
     shapes: [{ type: "line", x0: n, x1: n, yref: "paper", y0: 0, y1: 1, line: { dash: "dot", width: 1 } }]
   }, config);
 }
