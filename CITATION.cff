@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this demo, please cite it as below."
+title: "PV-battery microgrid connected to the grid: interactive demo"
+abstract: "Interactive demo of the cost-optimal management of a photovoltaic-battery microgrid, computed by dynamic programming with optimal quantization. All results are precomputed."
+type: software
+authors:
+  - family-names: Takam
+    given-names: Paul Honore
+    orcid: "https://orcid.org/0000-0002-1807-0088"
+  - family-names: Mbouche Nzali
+    given-names: Kessel Wilson
+license: CC-BY-4.0
+repository-code: "https://github.com/paulhonore/pv-microgrid-demo"
+url: "https://paulhonore.github.io/pv-microgrid-demo/"
+keywords:
+  - microgrid
+  - photovoltaic
+  - battery storage
+  - stochastic optimal control
+  - optimal quantization
+  - Markov decision process
+preferred-citation:
+  type: unpublished
+  title: "Optimal Quantization for the Cost-Optimal Control of a Photovoltaic-Based Microgrid under Uncertainty"
+  authors:
+    - family-names: Takam
+      given-names: Paul Honore
+      orcid: "https://orcid.org/0000-0002-1807-0088"
+    - family-names: Mbouche Nzali
+      given-names: Kessel Wilson
+  year: 2026
+  notes: "Manuscript in preparation"
