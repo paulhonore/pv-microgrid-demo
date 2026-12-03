@@ -61,30 +61,8 @@ svg text{fill:var(--ink);font-size:14px}svg .val{font-weight:700}
 <main>
 <h1>PV-battery microgrid: when to charge, when to discharge?</h1>
 <p>Cost-optimal management of solar generation and a home battery with a grid connection, under uncertain weather and demand.</p>
-<p class="by">Paul Honore Takam · Kessel Wilson Mbouche Nzali <small><a href="https://arxiv.org/abs/2612.04063">Preprint: arXiv:2612.04063</a></small></p>
+<p class="by">Paul Honore Takam · Kessel Wilson Mbouche Nzali <small><a href="https://arxiv.org/abs/2612.04063">Based on preprint: arXiv:2612.04063</a></small></p>
 <div class="tags"><span>Grid-connected: buy and sell electricity</span><span id="tagBat"></span><span id="tagSpread"></span><span>Dynamic programming with optimal quantization</span></div>
-
-<section>
-  <h2>Choose the system</h2>
-  <p>Choose a season, a battery size and a spread. All results are precomputed.</p>
-  <div class="sliders">
-    <label>Season<select id="season"></select></label>
-    <label>Battery size <output id="oCap"></output><input type="range" id="cap" min="0" step="1" aria-label="Battery size"></label>
-    <label>Spread: buying price minus selling price <output id="oSpread"></output><input type="range" id="spread" min="0" step="1" aria-label="Spread"></label>
-  </div>
-  <button id="reset" class="ghost"></button>
-  <div class="kpis stale" id="summary"></div>
-</section>
-
-<section class="sweep">
-  <h2 id="sweepTitle">Impact of battery size and spread</h2>
-  <p>Expected cost of one week. Tap a point to select that value.</p>
-  <div class="maps even"><div><canvas id="byCap" height="300" aria-label="Expected weekly cost against battery size"></canvas></div><div><canvas id="bySpread" height="300" aria-label="Expected weekly cost against spread"></canvas></div></div>
-  <div class="legend" id="legend3"></div>
-  <p id="sweepInfo">&nbsp;</p>
-  <p>The charging and discharging power grows with the size (20 kWh gives 20 kW). Every week starts with the battery at 70 % and is settled against that level at the end. A large battery loses more energy through self-discharge, so beyond some size the cost rises again. Investment costs of the battery are not included.</p>
-  <p><b>Over a year</b> (study with one week per season at a spread of 0.15 €): 30 kWh has the lowest operating cost, about 2590 €, only about 27 € less than 20 kWh. At an illustrative price of 300 € per kWh and an annuity factor of 0.08, 10 more kWh cost about 240 € per year. With investment included, 10 kWh is therefore the most economical of the sizes studied (10 to 100 kWh).</p>
-</section>
 
 <section class="stale">
   <h2>Live simulation of one week</h2>
@@ -120,6 +98,28 @@ svg text{fill:var(--ink);font-size:14px}svg .val{font-weight:700}
   </div>
   <canvas id="chart" height="540" aria-label="Battery level, solar production, demand, battery power and grid exchange over the week"></canvas>
   <div class="legend" id="legend"></div>
+</section>
+
+<section>
+  <h2>Choose the system</h2>
+  <p>Choose a season, a battery size and a spread. All results are precomputed.</p>
+  <div class="sliders">
+    <label>Season<select id="season"></select></label>
+    <label>Battery size <output id="oCap"></output><input type="range" id="cap" min="0" step="1" aria-label="Battery size"></label>
+    <label>Spread: buying price minus selling price <output id="oSpread"></output><input type="range" id="spread" min="0" step="1" aria-label="Spread"></label>
+  </div>
+  <button id="reset" class="ghost"></button>
+  <div class="kpis stale" id="summary"></div>
+</section>
+
+<section class="sweep">
+  <h2 id="sweepTitle">Impact of battery size and spread</h2>
+  <p>Expected cost of one week. Tap a point to select that value.</p>
+  <div class="maps even"><div><canvas id="byCap" height="300" aria-label="Expected weekly cost against battery size"></canvas></div><div><canvas id="bySpread" height="300" aria-label="Expected weekly cost against spread"></canvas></div></div>
+  <div class="legend" id="legend3"></div>
+  <p id="sweepInfo">&nbsp;</p>
+  <p>The charging and discharging power grows with the size (20 kWh gives 20 kW). Every week starts with the battery at 70 % and is settled against that level at the end. A large battery loses more energy through self-discharge, so beyond some size the cost rises again. Investment costs of the battery are not included.</p>
+  <p><b>Over a year</b> (study with one week per season at a spread of 0.15 €): 30 kWh has the lowest operating cost, about 2590 €, only about 27 € less than 20 kWh. At an illustrative price of 300 € per kWh and an annuity factor of 0.08, 10 more kWh cost about 240 € per year. With investment included, 10 kWh is therefore the most economical of the sizes studied (10 to 100 kWh).</p>
 </section>
 
 <section class="stale">
