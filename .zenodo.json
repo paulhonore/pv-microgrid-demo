@@ -1,7 +1,7 @@
 {
   "title": "PV-battery microgrid connected to the grid: interactive demo",
   "upload_type": "software",
-  "description": "Interactive demo of the cost-optimal management of a photovoltaic-battery microgrid, computed by dynamic programming with optimal quantization. The page shows the energy flows over one simulated week in the four seasons, a comparison with a self-consumption rule and with a system without battery, the value function and the optimal decision rule. All results are precomputed; the research code is not part of this repository. Companion to the manuscript \"Optimal Quantization for the Cost-Optimal Control of a Photovoltaic-Based Microgrid under Uncertainty\" (in preparation).",
+  "description": "Interactive demo of the cost-optimal management of a photovoltaic-battery microgrid, computed by dynamic programming with optimal quantization. The page shows the energy flows over one simulated week in the four seasons, a comparison with a self-consumption rule and with a system without battery, the value function and the optimal decision rule. All results are precomputed; the research code is not part of this repository. Companion to the manuscript \"Optimal Quantization for the Cost-Optimal Control of a Photovoltaic-Based Microgrid under Uncertainty\" (arXiv:2612.04063).",
   "creators": [
     {"name": "Takam, Paul Honore", "orcid": "0000-0002-1807-0088"},
     {"name": "Mbouche Nzali, Kessel Wilson"}
@@ -10,6 +10,7 @@
   "access_right": "open",
   "keywords": ["microgrid", "photovoltaic", "battery storage", "stochastic optimal control", "optimal quantization", "Markov decision process"],
   "related_identifiers": [
-    {"identifier": "https://paulhonore.github.io/pv-microgrid-demo/", "relation": "isIdenticalTo", "scheme": "url"}
+    {"identifier": "https://paulhonore.github.io/pv-microgrid-demo/", "relation": "isIdenticalTo", "scheme": "url"},
+    {"identifier": "arXiv:2612.04063", "relation": "isSupplementTo", "scheme": "arxiv"}
   ]
 }

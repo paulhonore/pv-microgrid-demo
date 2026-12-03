@@ -10,6 +10,7 @@ authors:
   - family-names: Mbouche Nzali
     given-names: Kessel Wilson
 license: CC-BY-4.0
+doi: "10.5281/zenodo.24730564"
 repository-code: "https://github.com/paulhonore/pv-microgrid-demo"
 url: "https://paulhonore.github.io/pv-microgrid-demo/"
 keywords:
@@ -20,7 +21,7 @@ keywords:
   - optimal quantization
   - Markov decision process
 preferred-citation:
-  type: unpublished
+  type: article
   title: "Optimal Quantization for the Cost-Optimal Control of a Photovoltaic-Based Microgrid under Uncertainty"
   authors:
     - family-names: Takam
@@ -29,4 +30,6 @@ preferred-citation:
     - family-names: Mbouche Nzali
       given-names: Kessel Wilson
   year: 2026
-  notes: "Manuscript in preparation"
+  journal: "arXiv preprint arXiv:2612.04063"
+  doi: "10.48550/arXiv.2612.04063"
+  url: "https://arxiv.org/abs/2612.04063"
